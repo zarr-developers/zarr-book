@@ -1,0 +1,25 @@
+/* Book-wide theme tweaks. Keep this small — prefer VitePress defaults. */
+
+:root {
+  --vp-c-brand-1: #0b7285;
+  --vp-c-brand-2: #0c8599;
+  --vp-c-brand-3: #15aabf;
+}
+
+/* Shared surface for embedded interactive widgets so they read as a
+   distinct "try it" element rather than inline prose. */
+.zb-widget {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  background: var(--vp-c-bg-soft);
+}
+
+.zb-widget__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-2);
+  margin-bottom: 0.75rem;
+}
