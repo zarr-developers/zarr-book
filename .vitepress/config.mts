@@ -5,6 +5,10 @@ export default defineConfig({
   title: 'The Zarr Book',
   description: "A newcomer's guide to the Zarr ecosystem and data model.",
   lang: 'en-US',
+
+  // GitHub project Pages serve under https://developmentseed.github.io/zarr-book/.
+  // Change to '/' if the book later moves to a custom domain or org-root Pages.
+  base: '/zarr-book/',
   cleanUrls: true,
   lastUpdated: true,
 
