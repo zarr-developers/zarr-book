@@ -6,7 +6,7 @@ export default defineConfig({
   description: "A newcomer's guide to the Zarr ecosystem and data model.",
   lang: 'en-US',
 
-  // GitHub project Pages serve under https://developmentseed.github.io/zarr-book/.
+  // GitHub project Pages serve under https://zarr-developers.github.io/zarr-book/.
   // Change to '/' if the book later moves to a custom domain or org-root Pages.
   base: '/zarr-book/',
   cleanUrls: true,
@@ -65,11 +65,11 @@ export default defineConfig({
     ],
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/developmentseed/zarr-book' },
+      { icon: 'github', link: 'https://github.com/zarr-developers/zarr-book' },
     ],
 
     editLink: {
-      pattern: 'https://github.com/developmentseed/zarr-book/edit/main/:path',
+      pattern: 'https://github.com/zarr-developers/zarr-book/edit/main/:path',
       text: 'Edit this page on GitHub',
     },
 
