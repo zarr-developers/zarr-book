@@ -1,6 +1,6 @@
-# 11 · The core idea
+# 5 · The core idea
 
-*The happy path, with pictures and no code.* This is the first of Part II's three
+*The happy path, with pictures and no code.* This is the first of Part I's three
 build-up chapters, following [From zero to Zarr](./).
 
 ## An overview of arrays
@@ -242,7 +242,3 @@ if you meet it.
 
 That's the whole happy path. Continue to
 **[Under the hood](./under-the-hood)** for the machinery behind it.
-
----
-
-_Next: [Under the hood →](./under-the-hood)_

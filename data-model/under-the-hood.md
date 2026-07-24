@@ -1,6 +1,6 @@
-# 12 · Under the hood
+# 6 · Under the hood
 
-*A few deeper sections that go off the happy path.* This is the second of Part II's
+*A few deeper sections that go off the happy path.* This is the second of Part I's
 build-up chapters; it assumes you've read [The core idea](./the-core-idea).
 
 You now have the core mental model: arrays become chunks, chunks become key/value
@@ -364,9 +364,6 @@ chunks in parallel. For the practical recipes, see
 
 ---
 
-That's the machinery — and the whole data model. Continue to
+That's the machinery — and the whole data model. Next we zoom out to the
+specification that pins this layout down — or skip ahead to
 **[Get hands-on](../next/hands-on)** to run it on real data.
-
----
-
-_Next: [Get hands-on →](../next/hands-on)_

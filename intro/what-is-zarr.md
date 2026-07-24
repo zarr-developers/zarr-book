@@ -2,7 +2,7 @@
 
 You've seen _why_ data at this scale needs somewhere better to live. So what exactly is Zarr? Let's start with the shortest honest answer: Zarr is a way to store large, chunked, compressed, N-dimensional arrays so that you can read just the parts you need, from wherever they happen to live. That sentence is doing a lot of work, so let's unpack it one word at a time.
 
-An **array** is a grid of numbers: the temperature at every point on a map, the brightness of every pixel in a stack of microscope images, the price of every stock at every minute. **N-dimensional** means the grid can have as many dimensions as your data needs: a time series is one-dimensional, an image is two, a stack of images over time is three or more. So far, this is just NumPy.
+An **array** is a grid of numbers: the temperature at every point on a map, the brightness of every pixel in a stack of microscope images, the price of every stock at every minute. **N-dimensional** means the grid can have as many dimensions as your data needs: a time series is one-dimensional, an image is two, a stack of images over time is three or more. For those familiar with Python, this is just a NumPy array so far.
 
 The interesting words are the other two. **Chunked** means the array is cut into rectangular blocks, and each block is stored on its own. **Compressed** means each block is squeezed down before it's written. Together these are the machinery behind the promise from [Why we need Zarr](./why-zarr): you never have to load the whole thing, because the data is already in pieces, and you can fetch only the pieces a given task touches.
 
@@ -30,8 +30,4 @@ That's it. One small metadata document and four byte blobs, each with a name. Yo
 
 ## Where we're headed
 
-That word "agreed-upon rules" is hiding a whole world — the specification, the proposals that change it, the council that stewards it, and the many libraries that implement it. Before we go there, we need to make sure a handful of words mean the same thing to you as they do to the people writing them. That's the next chapter, and it's the most important one before we reach Part I.
-
----
-
-_Next: [The five words people confuse →](./five-words)_
+That word "agreed-upon rules" is hiding a whole world — the specification, the proposals that change it, the council that stewards it, and the many libraries that implement it. We'll get there in Parts II and III, after Part I has built the data model those rules describe. First, though, we need to make sure a handful of words mean the same thing to you as they do to the people writing them. That's the next chapter, and everything after it leans on those definitions.
