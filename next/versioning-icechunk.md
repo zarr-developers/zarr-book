@@ -1,4 +1,4 @@
-# 16 · Versioning your data
+# 14 · Versioning your data
 
 > **Status:** stub.
 
@@ -13,4 +13,4 @@ Icechunk adds transactional, git-like versioning to Zarr without changing the da
 
 ---
 
-_That's the book. Back to the [start](../intro/what-is-zarr) · or [run real code](https://github.com/developmentseed/zarr-intro)._
+_That's the book. Back to the [start](../intro/why-zarr) · or [run real code](https://github.com/developmentseed/zarr-intro)._

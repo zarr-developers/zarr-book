@@ -1,4 +1,4 @@
-# 8 · The tooling galaxy
+# 9 · The tooling galaxy
 
 > **Status:** stub. Deliberately a map, not a deep dive.
 
@@ -13,4 +13,4 @@ Around the core spec sits a constellation of tools newcomers keep hearing about.
 
 ---
 
-_Next: [Arrays →](../data-model/arrays)_
+_Next: [From zero to Zarr →](../data-model/)_

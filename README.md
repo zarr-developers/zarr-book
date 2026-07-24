@@ -2,18 +2,25 @@
 
 A newcomer's guide to the [Zarr](https://zarr.dev) ecosystem and data model.
 
-Newcomers to Zarr hit two walls at the same time: a fog of acronyms (ZSC, ZEP, "the spec", conventions, implementations) and an unfamiliar data model built from arrays, groups, codecs, and stores. This book walks a single path through both, starting with what Zarr is and who steers it, then moving into how the data model actually works.
+Newcomers to Zarr hit two walls at the same time: a fog of acronyms (ZSC, ZEP, "the spec", conventions, implementations) and an unfamiliar data model built from arrays, groups, codecs, and stores. This book walks a single path through both, starting with why Zarr exists and what it is, then who steers it, then how the data model actually works.
 
 It is the conceptual companion to the hands-on [`zarr-intro`](https://github.com/developmentseed/zarr-intro) notebook. The book teaches the *model*; the notebook is where you *run real code*.
 
 ## Status
 
-Work in progress. The site, the full chapter skeleton, and the interactive components are in place. Two chapters are written as finished prose and serve as the style reference for the rest:
+Work in progress. The site, the full chapter skeleton, and the interactive components are in place. The "Start here" chapters are written as finished prose and serve as the style reference for the rest:
 
+- [`intro/why-zarr.md`](intro/why-zarr.md)
 - [`intro/what-is-zarr.md`](intro/what-is-zarr.md)
 - [`intro/five-words.md`](intro/five-words.md)
 
-Every other chapter is a stub: a heading plus a "what this chapter will cover" outline, ready to be written.
+Part II — the data model — is also written, ported from the "From Zero to Zarr" guide:
+
+- [`data-model/index.md`](data-model/index.md)
+- [`data-model/the-core-idea.md`](data-model/the-core-idea.md)
+- [`data-model/under-the-hood.md`](data-model/under-the-hood.md)
+
+The Part I (`ecosystem/`) and Part III (`next/`) chapters are still stubs: a heading plus a "what this chapter will cover" outline, ready to be written.
 
 ## Quick start
 

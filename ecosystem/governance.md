@@ -1,4 +1,4 @@
-# 5 · Who steers Zarr
+# 6 · Who steers Zarr
 
 > **Status:** stub. Keep this light — one chapter, not three.
 

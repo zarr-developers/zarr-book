@@ -1,4 +1,4 @@
-# 7 · Conventions & extensions
+# 8 · Conventions & extensions
 
 > **Status:** stub.
 
