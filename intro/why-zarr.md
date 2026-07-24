@@ -84,7 +84,3 @@ learning** — anywhere people wrestle with large, multi-dimensional grids of nu
 Strip away the domain (mosquitoes, galaxies, hurricanes) and the object at the
 center is always the same: an **array**, a big grid of numbers. So that's where we
 begin — with what an array is, and what Zarr actually does with it.
-
----
-
-_Next: [What is Zarr? →](./what-is-zarr)_

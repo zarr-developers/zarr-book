@@ -1,6 +1,6 @@
-# 11 · The core idea
+# 5 · The core idea
 
-*The happy path, with pictures and no code.* This is the first of Part II's three
+*The happy path, with pictures and no code.* This is the first of Part I's three
 build-up chapters, following [From zero to Zarr](./).
 
 ## An overview of arrays
@@ -14,10 +14,12 @@ non-square shape on purpose, so "rows" and "columns" are never ambiguous):
 
 <figure>
 <table>
+<tbody>
 <tr><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
 <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
 <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
 <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+</tbody>
 </table>
 <figcaption><code>shape = (4, 6)</code> (4 rows, 6 columns); <code>dtype = int32</code> (every value is a 32-bit integer).</figcaption>
 </figure>
@@ -45,9 +47,11 @@ when flattening it into memory. Zarr's default is C order.
 
 <figure>
 <table>
+<tbody>
 <tr>
 <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td style="opacity:0.5">&hellip;</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td>
 </tr>
+</tbody>
 </table>
 <figcaption>The same 24 values as they actually sit in memory: row 0 (0–5) comes first, immediately followed by row 1 (6–11), then row 2, then row 3 (18–23), all back to back. (The middle is elided here.)</figcaption>
 </figure>
@@ -71,10 +75,12 @@ picks out the shaded block:
 
 <figure>
 <table>
+<tbody>
 <tr><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
 <tr><td>6</td><td>7</td><td style="background:var(--vp-c-brand-soft)"><strong>8</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>9</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>10</strong></td><td>11</td></tr>
 <tr><td>12</td><td>13</td><td style="background:var(--vp-c-brand-soft)"><strong>14</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>15</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>16</strong></td><td>17</td></tr>
 <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+</tbody>
 </table>
 <figcaption><code>a[1:3, 2:5]</code> selects the shaded region (rows 1–2, columns 2–4).</figcaption>
 </figure>
@@ -111,19 +117,19 @@ the array's top-right block:
 <figure>
 <div style="display:grid;grid-template-columns:repeat(2, max-content);gap:1rem;justify-content:center">
 <div style="text-align:center">
-<table><tr><td>0</td><td>1</td><td>2</td></tr><tr><td>6</td><td>7</td><td>8</td></tr></table>
+<table><tbody><tr><td>0</td><td>1</td><td>2</td></tr><tr><td>6</td><td>7</td><td>8</td></tr></tbody></table>
 <small>chunk (0, 0)</small>
 </div>
 <div style="text-align:center">
-<table><tr><td>3</td><td>4</td><td>5</td></tr><tr><td>9</td><td>10</td><td>11</td></tr></table>
+<table><tbody><tr><td>3</td><td>4</td><td>5</td></tr><tr><td>9</td><td>10</td><td>11</td></tr></tbody></table>
 <small>chunk (0, 1)</small>
 </div>
 <div style="text-align:center">
-<table><tr><td>12</td><td>13</td><td>14</td></tr><tr><td>18</td><td>19</td><td>20</td></tr></table>
+<table><tbody><tr><td>12</td><td>13</td><td>14</td></tr><tr><td>18</td><td>19</td><td>20</td></tr></tbody></table>
 <small>chunk (1, 0)</small>
 </div>
 <div style="text-align:center">
-<table><tr><td>15</td><td>16</td><td>17</td></tr><tr><td>21</td><td>22</td><td>23</td></tr></table>
+<table><tbody><tr><td>15</td><td>16</td><td>17</td></tr><tr><td>21</td><td>22</td><td>23</td></tr></tbody></table>
 <small>chunk (1, 1)</small>
 </div>
 </div>
@@ -242,7 +248,3 @@ if you meet it.
 
 That's the whole happy path. Continue to
 **[Under the hood](./under-the-hood)** for the machinery behind it.
-
----
-
-_Next: [Under the hood →](./under-the-hood)_

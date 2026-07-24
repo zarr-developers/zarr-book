@@ -1,4 +1,4 @@
-# 5 · How the spec evolves (ZEPs)
+# 9 · How the spec evolves (ZEPs)
 
 > **Status:** stub.
 
@@ -15,7 +15,3 @@ A **ZEP** is a Zarr Enhancement Proposal: the mechanism by which the specificati
 ::: info Who are these bodies?
 This chapter only needs you to know *that* a body accepts ZEPs. For what the Spec Committee, the ZSC, and the affiliated projects actually are, and how ZEP0011's three-tier structure fits together, see [Who steers Zarr](./governance).
 :::
-
----
-
-_Next: [Who steers Zarr →](./governance)_

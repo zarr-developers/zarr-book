@@ -10,7 +10,3 @@ A **convention** is an agreement layered on top of the core spec for a particula
 - Worked examples: **GeoZarr** (geospatial) and **OME-NGFF** (bioimaging) — what they add and why.
 - How conventions use the spec's extension points rather than changing the spec.
 - The mental test: "is this the spec, or a convention on top of it?"
-
----
-
-_Next: [The tooling galaxy →](./tooling-galaxy)_

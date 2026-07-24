@@ -38,28 +38,34 @@ export default defineConfig({
         ],
       },
       {
-        text: 'Part I — The ecosystem',
+        text: 'Part I — The data model',
         collapsed: false,
         items: [
-          { text: '4 · The spec & its versions', link: '/ecosystem/spec-and-versions' },
-          { text: '5 · How the spec evolves (ZEPs)', link: '/ecosystem/zeps' },
-          { text: '6 · Who steers Zarr', link: '/ecosystem/governance' },
-          { text: '7 · The implementations', link: '/ecosystem/implementations' },
+          { text: '4 · From zero to Zarr', link: '/data-model/' },
+          { text: '5 · The core idea', link: '/data-model/the-core-idea' },
+          { text: '6 · Under the hood', link: '/data-model/under-the-hood' },
+        ],
+      },
+      {
+        text: 'Part II — Extending Zarr',
+        collapsed: false,
+        items: [
+          { text: '7 · The spec & its versions', link: '/ecosystem/spec-and-versions' },
           { text: '8 · Conventions & extensions', link: '/ecosystem/conventions' },
-          { text: '9 · The tooling galaxy', link: '/ecosystem/tooling-galaxy' },
+          { text: '9 · How the spec evolves (ZEPs)', link: '/ecosystem/zeps' },
         ],
       },
       {
-        text: 'Part II — The data model',
+        text: 'Part III — The ecosystem',
         collapsed: false,
         items: [
-          { text: '10 · From zero to Zarr', link: '/data-model/' },
-          { text: '11 · The core idea', link: '/data-model/the-core-idea' },
-          { text: '12 · Under the hood', link: '/data-model/under-the-hood' },
+          { text: '10 · Who steers Zarr', link: '/ecosystem/governance' },
+          { text: '11 · The implementations', link: '/ecosystem/implementations' },
+          { text: '12 · The tooling galaxy', link: '/ecosystem/tooling-galaxy' },
         ],
       },
       {
-        text: 'Part III — Go further',
+        text: 'Part IV — Go further',
         collapsed: false,
         items: [
           { text: '13 · Get hands-on', link: '/next/hands-on' },
