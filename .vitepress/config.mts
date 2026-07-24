@@ -1,14 +1,20 @@
 import { defineConfig } from 'vitepress'
 
+// GitHub Pages serves the canonical site under a /zarr-book/ path (both at
+// zarr-developers.github.io/zarr-book/ and zarr.dev/zarr-book). On Read the
+// Docs (latest mirror and PR previews), the site is served under the pathname
+// of READTHEDOCS_CANONICAL_URL, e.g. /en/latest/ or /en/17/ for PR #17.
+const base = process.env.READTHEDOCS_CANONICAL_URL
+  ? new URL(process.env.READTHEDOCS_CANONICAL_URL).pathname
+  : '/zarr-book/'
+
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: 'The Zarr Book',
   description: "A newcomer's guide to the Zarr ecosystem and data model.",
   lang: 'en-US',
 
-  // GitHub project Pages serve under https://zarr-developers.github.io/zarr-book/.
-  // Change to '/' if the book later moves to a custom domain or org-root Pages.
-  base: '/zarr-book/',
+  base,
   cleanUrls: true,
   lastUpdated: true,
 
