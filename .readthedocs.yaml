@@ -1,0 +1,17 @@
+# The canonical site is deployed to GitHub Pages (zarr.dev/zarr-book) by
+# .github/workflows/deploy.yml. Read the Docs additionally builds `latest` from
+# main and provides pull request previews — enable "Build pull requests for
+# this project" in the RTD project settings to get preview links on PRs. The
+# VitePress base path adapts automatically via READTHEDOCS_CANONICAL_URL in
+# .vitepress/config.mts.
+version: 2
+
+build:
+  os: ubuntu-24.04
+  tools:
+    nodejs: "20"
+  commands:
+    - npm ci
+    - npm run build
+    - mkdir -p $READTHEDOCS_OUTPUT
+    - cp -r .vitepress/dist $READTHEDOCS_OUTPUT/html
