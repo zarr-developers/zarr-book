@@ -21,9 +21,11 @@ in between:
 
 <figure>
 <table>
+<tbody>
 <tr>
 <td style="background:var(--vp-c-brand-soft)"><strong>0</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>1</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>2</strong></td><td>3</td><td>4</td><td>5</td><td style="background:var(--vp-c-brand-soft)"><strong>6</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>7</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>8</strong></td><td>9</td><td>10</td><td>11</td><td>12</td><td>…</td>
 </tr>
+</tbody>
 </table>
 <figcaption>Chunk (0, 0)'s values (shaded) are split into two runs in the array's flat memory; columns 3–5 lie in between.</figcaption>
 </figure>
@@ -35,16 +37,20 @@ store it. Reading does the reverse: decode the chunk into its compact block, the
 
 <figure>
 <table style="margin:0 auto;text-align:center">
+<tbody>
 <tr>
 <td style="background:var(--vp-c-brand-soft)"><strong>0</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>1</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>2</strong></td><td style="opacity:0.4">3&nbsp;&nbsp;4&nbsp;&nbsp;5</td><td style="background:var(--vp-c-brand-soft)"><strong>6</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>7</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>8</strong></td>
 </tr>
+</tbody>
 </table>
 <div style="text-align:center"><small>in the array: chunk (0,0)'s values, split apart by the in-between cells (3, 4, 5)</small></div>
 <div style="text-align:center;margin:0.5rem 0"><strong>gather &darr; when writing</strong> &nbsp;&middot;&nbsp; <strong>scatter &uarr; when reading</strong></div>
 <table style="margin:0 auto;text-align:center">
+<tbody>
 <tr>
 <td style="background:var(--vp-c-brand-soft)"><strong>0</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>1</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>2</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>6</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>7</strong></td><td style="background:var(--vp-c-brand-soft)"><strong>8</strong></td>
 </tr>
+</tbody>
 </table>
 <div style="text-align:center"><small>in the chunk: one contiguous block, which is what gets encoded and stored</small></div>
 <figcaption><strong>Gather and scatter.</strong> Writing collects the chunk's scattered values into its own contiguous block (gather); reading runs the mapping in reverse, placing decoded values back at their strided positions in the array (scatter).</figcaption>
@@ -81,11 +87,11 @@ are unused; the spec *recommends* writing the **fill value** into them.
 <figure>
 <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center">
 <div style="text-align:center">
-<table><tr><td>24</td><td>25</td><td>26</td></tr><tr><td style="opacity:0.45">fill</td><td style="opacity:0.45">fill</td><td style="opacity:0.45">fill</td></tr></table>
+<table><tbody><tr><td>24</td><td>25</td><td>26</td></tr><tr><td style="opacity:0.45">fill</td><td style="opacity:0.45">fill</td><td style="opacity:0.45">fill</td></tr></tbody></table>
 <small>bottom chunk (2, 0)</small>
 </div>
 <div style="text-align:center">
-<table><tr><td>27</td><td>28</td><td>29</td></tr><tr><td style="opacity:0.45">fill</td><td style="opacity:0.45">fill</td><td style="opacity:0.45">fill</td></tr></table>
+<table><tbody><tr><td>27</td><td>28</td><td>29</td></tr><tr><td style="opacity:0.45">fill</td><td style="opacity:0.45">fill</td><td style="opacity:0.45">fill</td></tr></tbody></table>
 <small>bottom chunk (2, 1)</small>
 </div>
 </div>
@@ -149,11 +155,13 @@ a whole number of chunks. The layering becomes
 <div style="text-align:center;margin-bottom:0.4rem"><small><strong>one shard</strong> = one store key (e.g. <code>c/0/0</code>)</small></div>
 
 <table style="margin:0 auto;text-align:center">
+<tbody>
 <tr><td style="padding:0.45rem 2.5rem">chunk</td></tr>
 <tr><td style="padding:0.45rem 2.5rem">chunk</td></tr>
 <tr><td style="padding:0.45rem 2.5rem">chunk</td></tr>
 <tr><td style="padding:0.45rem 2.5rem">chunk</td></tr>
 <tr><td style="padding:0.45rem 2.5rem;background:var(--vp-c-brand-soft)"><strong>index</strong>: offset + length of each chunk</td></tr>
+</tbody>
 </table>
 
 <figcaption>A <strong>shard</strong> is a single store object: neighboring chunks are packed one after another, followed by an <strong>index</strong> recording each chunk's byte offset and length.</figcaption>
@@ -216,11 +224,15 @@ chunk, giving where that chunk starts and how long it is:
 
 <figure>
 <table style="margin:0 auto;text-align:center">
+<thead>
 <tr><th>inner chunk</th><th>byte offset</th><th>byte length</th></tr>
+</thead>
+<tbody>
 <tr><td>(0, 0)</td><td>0</td><td>33</td></tr>
 <tr><td>(0, 1)</td><td>33</td><td>33</td></tr>
 <tr><td>(1, 0)</td><td>66</td><td>33</td></tr>
 <tr><td>(1, 1)</td><td>99</td><td>33</td></tr>
+</tbody>
 </table>
 <figcaption>A shard's index (illustrative offsets/lengths). One entry per inner chunk lets a reader fetch just the chunk it wants. The spec defines this index (including that it sits, by default, in a footer at the end of the shard), so every implementation locates a chunk the same way.</figcaption>
 </figure>
@@ -307,19 +319,23 @@ as two time steps):
 <div style="display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center">
 <div style="text-align:center">
 <table>
+<tbody>
 <tr><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
 <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
 <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
 <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+</tbody>
 </table>
 <small>layer 0</small>
 </div>
 <div style="text-align:center">
 <table>
+<tbody>
 <tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td></tr>
 <tr><td>30</td><td>31</td><td>32</td><td>33</td><td>34</td><td>35</td></tr>
 <tr><td>36</td><td>37</td><td>38</td><td>39</td><td>40</td><td>41</td></tr>
 <tr><td>42</td><td>43</td><td>44</td><td>45</td><td>46</td><td>47</td></tr>
+</tbody>
 </table>
 <small>layer 1</small>
 </div>
