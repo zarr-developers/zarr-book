@@ -1,4 +1,4 @@
-# 2 · The five words people confuse
+# 3 · The five words people confuse
 
 Almost every tangle a newcomer gets into with Zarr comes down to five words that get used as if they were interchangeable. They are not. Once you can keep them apart, a great deal of the surrounding conversation (the mailing-list threads, the issue trackers, the meeting jargon) clicks into place. So we're going to define them once, carefully, and then lean on these definitions for the rest of the book.
 

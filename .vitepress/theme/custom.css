@@ -23,3 +23,122 @@
   color: var(--vp-c-text-2);
   margin-bottom: 0.75rem;
 }
+
+/* --- Figures ------------------------------------------------------------
+   The data-model chapters use plain <figure>/<table>/<figcaption> markup.
+   VitePress styles neither figures nor captions, so set the basics here. */
+.vp-doc figure {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+
+.vp-doc figure table {
+  /* VitePress's default theme sets `.vp-doc table { display: block }`, which makes
+     the table fill its container so `margin: 0 auto` can't center it (the caption,
+     centered separately, then looks misaligned). Restoring intrinsic table sizing
+     lets the auto margins center it; wide tables still scroll via the figure's
+     own `overflow-x: auto`. */
+  display: table;
+  margin: 0 auto;
+}
+
+.vp-doc figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+  text-align: center;
+}
+
+/* Automatic per-page figure numbering. The counter resets on each page's
+   content root and increments once per <figure>, so every figcaption is
+   prefixed with "Figure N.". Never hand-write that prefix in the markup. */
+.vp-doc {
+  counter-reset: figure;
+}
+
+.vp-doc figure {
+  counter-increment: figure;
+}
+
+.vp-doc figure > figcaption::before {
+  content: "Figure " counter(figure) ". ";
+  font-weight: 700;
+}
+
+/* --- Diagrams -----------------------------------------------------------
+   Inline SVG trees/graphs styled via theme variables, so light/dark mode
+   adapts automatically and no diagramming dependency is needed. */
+.diagram-figure svg {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+.diagram-node {
+  fill: var(--vp-c-brand-soft);
+  stroke: var(--vp-c-brand-1);
+  stroke-width: 1.2;
+}
+
+.diagram-label {
+  fill: var(--vp-c-text-1);
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.diagram-edge {
+  fill: none;
+  stroke: var(--vp-c-text-2);
+  stroke-width: 1.5;
+}
+
+.diagram-arrowhead {
+  fill: var(--vp-c-text-2);
+}
+
+/* Linear flow diagram: a row of steps joined by arrows. */
+.flow-steps {
+  display: flex;
+  align-items: stretch;
+  margin: 1rem 0 0.25rem;
+}
+
+.flow-step {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  /* labels are wrapped in a single <span> so inline flow (incl. <br>)
+     is preserved inside the flex-centered box */
+  padding: 0.55rem 0.6rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  background: var(--vp-c-brand-soft);
+  border: 1px solid var(--vp-c-brand-1);
+  border-radius: 4px;
+}
+
+.flow-arrow {
+  display: flex;
+  align-items: center;
+  padding: 0 0.35rem;
+  color: var(--vp-c-text-2);
+  font-size: 1rem;
+}
+
+@media (max-width: 640px) {
+  .flow-steps {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .flow-arrow {
+    justify-content: center;
+    padding: 0.2rem 0;
+    transform: rotate(90deg);
+  }
+}

@@ -18,10 +18,10 @@ If you already **use Zarr through a tool like xarray** and want to understand wh
 
 ## How to Read This Book
 
-In general, this book assumes you're reading it from front to back. Later chapters build on concepts from earlier ones: Part I gives you the words and the landscape, and Part II spends those words on the technical model. But there is no wrong way to read this book. If you already know the ecosystem and just want the data model, skip straight to [Part II — The data model](./data-model/arrays). If a chapter covers something you know, move on.
+In general, this book assumes you're reading it from front to back. Later chapters build on concepts from earlier ones: Part I gives you the words and the landscape, and Part II spends those words on the technical model. But there is no wrong way to read this book. If you already know the ecosystem and just want the data model, skip straight to [Part II — The data model](./data-model/). If a chapter covers something you know, move on.
 
 A few chapters cover ideas that are genuinely hard to picture, like how an array's chunks become keys in a store. Those chapters include interactive diagrams you can adjust and short quizzes to check your understanding. Use them. Poking at a diagram for a minute often does more than rereading a paragraph.
 
 Finally, this book is the conceptual companion to the [`zarr-intro`](https://github.com/developmentseed/zarr-intro) notebook. The book teaches the _model_; the notebook is where you _run real code_ and watch a real store fill up as you write. When you're ready to get your hands dirty, that's where to go next.
 
-Ready? Start with [**What is Zarr?**](./intro/what-is-zarr).
+Ready? Start with [**Why we need Zarr**](./intro/why-zarr).

@@ -1,4 +1,4 @@
-# 3 · The spec & its versions
+# 4 · The spec & its versions
 
 > **Status:** stub.
 
